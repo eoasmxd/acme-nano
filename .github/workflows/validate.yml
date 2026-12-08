@@ -15,12 +15,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Go
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@v7
         with:
           go-version: '1.22'
+          cache: false
 
       - name: Verify Code Formatting & Vet
         run: |
@@ -28,39 +29,48 @@ jobs:
 
       - name: Validate Linux Build
         run: |
-          go build -v -o /dev/null ./cmd/manual
-          go build -v -o /dev/null ./cmd/cloudflare
-          go build -v -o /dev/null ./cmd/aliyun
-          go build -v -o /dev/null ./cmd/dnspod
-          go build -v -o /dev/null ./cmd/aws
-          go build -v -o /dev/null ./cmd/gd
-          go build -v -o /dev/null ./cmd/dgon
-          go build -v -o /dev/null ./cmd/gcloud
-          go build -v -o /dev/null ./cmd/namecheap
-          go build -v -o /dev/null ./cmd/azure
-          go build -v -o /dev/null ./cmd/ovh
-          go build -v -o /dev/null ./cmd/hetznercloud
-          go build -v -o /dev/null ./cmd/duckdns
-          go build -v -o /dev/null ./cmd/porkbun
-          go build -v -o /dev/null ./cmd/namesilo
-          go build -v -o /dev/null ./cmd/vultr
+          mkdir -p dist/linux_amd64
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-manual ./cmd/manual
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-cf ./cmd/cloudflare
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-aliyun ./cmd/aliyun
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-dnspod ./cmd/dnspod
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-aws ./cmd/aws
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-gd ./cmd/gd
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-dgon ./cmd/dgon
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-gcloud ./cmd/gcloud
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-namecheap ./cmd/namecheap
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-azure ./cmd/azure
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-ovh ./cmd/ovh
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-hetznercloud ./cmd/hetznercloud
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-duckdns ./cmd/duckdns
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-porkbun ./cmd/porkbun
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-namesilo ./cmd/namesilo
+          CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/linux_amd64/acme-vultr ./cmd/vultr
 
       - name: Validate Windows Build
         run: |
-          env GOOS=windows go build -v -o /dev/null ./cmd/manual
-          env GOOS=windows go build -v -o /dev/null ./cmd/cloudflare
-          env GOOS=windows go build -v -o /dev/null ./cmd/aliyun
-          env GOOS=windows go build -v -o /dev/null ./cmd/dnspod
-          env GOOS=windows go build -v -o /dev/null ./cmd/aws
-          env GOOS=windows go build -v -o /dev/null ./cmd/gd
-          env GOOS=windows go build -v -o /dev/null ./cmd/dgon
-          env GOOS=windows go build -v -o /dev/null ./cmd/gcloud
-          env GOOS=windows go build -v -o /dev/null ./cmd/namecheap
-          env GOOS=windows go build -v -o /dev/null ./cmd/azure
-          env GOOS=windows go build -v -o /dev/null ./cmd/ovh
-          env GOOS=windows go build -v -o /dev/null ./cmd/hetznercloud
-          env GOOS=windows go build -v -o /dev/null ./cmd/duckdns
-          env GOOS=windows go build -v -o /dev/null ./cmd/porkbun
-          env GOOS=windows go build -v -o /dev/null ./cmd/namesilo
-          env GOOS=windows go build -v -o /dev/null ./cmd/vultr
+          mkdir -p dist/windows_amd64
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-manual.exe ./cmd/manual
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-cf.exe ./cmd/cloudflare
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-aliyun.exe ./cmd/aliyun
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-dnspod.exe ./cmd/dnspod
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-aws.exe ./cmd/aws
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-gd.exe ./cmd/gd
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-dgon.exe ./cmd/dgon
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-gcloud.exe ./cmd/gcloud
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-namecheap.exe ./cmd/namecheap
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-azure.exe ./cmd/azure
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-ovh.exe ./cmd/ovh
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-hetznercloud.exe ./cmd/hetznercloud
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-duckdns.exe ./cmd/duckdns
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-porkbun.exe ./cmd/porkbun
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-namesilo.exe ./cmd/namesilo
+          CGO_ENABLED=0 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w" -v -o dist/windows_amd64/acme-vultr.exe ./cmd/vultr
+
+      - name: Upload Build Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: acme-nano-debug
+          path: dist/
+          retention-days: 1
 
